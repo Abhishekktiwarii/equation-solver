@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "Equation Solver API",
+    "description": "Complete API collection for testing the Equation Solver Spring Boot application",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080",
+      "type": "string"
+    },
+    {
+      "key": "equationId",
+      "value": "1",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Store Simple Equation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equation\": \"x + y\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/store",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "store"]
+        },
+        "description": "Store a simple equation with two variables"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Store Assignment Example Equation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equation\": \"3x + 2y - z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/store",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "store"]
+        },
+        "description": "Store the example equation from the assignment"
+      },
+      "response": []
+    },
+    {
+      "name": "3. Store Complex Equation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equation\": \"x^2 + y^2 - 4\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/store",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "store"]
+        },
+        "description": "Store equation with exponentiation"
+      },
+      "response": []
+    },
+    {
+      "name": "4. Store Equation with Parentheses",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equation\": \"(x + y) * z\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/store",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "store"]
+        },
+        "description": "Store equation with parentheses"
+      },
+      "response": []
+    },
+    {
+      "name": "5. Get All Equations",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/equations",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations"]
+        },
+        "description": "Retrieve all stored equations"
+      },
+      "response": []
+    },
+    {
+      "name": "6. Evaluate Assignment Example",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"variables\": {\n    \"x\": 2,\n    \"y\": 3,\n    \"z\": 1\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/{{equationId}}/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "{{equationId}}", "evaluate"]
+        },
+        "description": "Evaluate equation with x=2, y=3, z=1 (Expected result: 11)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. Evaluate Exponentiation Equation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"variables\": {\n    \"x\": 3,\n    \"y\": 4\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/2/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "2", "evaluate"]
+        },
+        "description": "Evaluate x^2 + y^2 - 4 with x=3, y=4 (Expected result: 21)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Error - Invalid Equation",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"equation\": \"x + + y\"\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/store",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "store"]
+        },
+        "description": "Test error handling for invalid equation syntax"
+      },
+      "response": []
+    },
+    {
+      "name": "9. Error - Missing Variable",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"variables\": {\n    \"x\": 2\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/1/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "1", "evaluate"]
+        },
+        "description": "Test error handling for missing variable values"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Error - Equation Not Found",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"variables\": {\n    \"x\": 1\n  }\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/equations/999/evaluate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api", "equations", "999", "evaluate"]
+        },
+        "description": "Test error handling for non-existent equation ID"
+      },
+      "response": []
+    }
+  ]
+}
